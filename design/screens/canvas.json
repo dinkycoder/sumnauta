@@ -1,0 +1,85 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-30T23:45:00Z"
+ },
+ "title": "SumNauta interface",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1560,
+   "title": "Course",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ask.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 880,
+   "title": "Ask",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Brief.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 1440,
+   "title": "Brief",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Compare.dc.html": {
+   "x": 0,
+   "y": 1760,
+   "w": 1280,
+   "h": 1420,
+   "title": "Compare",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Operate.dc.html": {
+   "x": 1360,
+   "y": 1760,
+   "w": 1280,
+   "h": 1420,
+   "title": "Operate",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Phone.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 390,
+   "h": 2340,
+   "title": "Brief on a phone, at night",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Ask.dc.html",
+  "Brief.dc.html",
+  "Compare.dc.html",
+  "Operate.dc.html",
+  "Phone.dc.html"
+ ],
+ "notes": {},
+ "designSystems": [
+  {
+   "title": "NautaSum",
+   "namespace": "nautasum",
+   "artifact": "https://claude.ai/artifact/7Wfm5AGnJhVTuK7v2yEo5h",
+   "version": null,
+   "copiedAt": "2026-12-30T23:45:00Z"
+  }
+ ]
+}

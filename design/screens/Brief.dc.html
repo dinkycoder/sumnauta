@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Brief</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/012ed92789bc35107ecbe40a508d208d">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Martian+Mono:wght@100..800&family=Oxanium:wght@200..800&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="na sn copy" data-theme="{{theme}}">
+<header class="sn-bar"><a class="sn-name" href="Main.dc.html">SumNauta</a><nav class="sn-nav" aria-label="Main"><a class="action" href="Main.dc.html">Course</a><a class="action" href="Ask.dc.html">Ask</a><a class="action" href="Brief.dc.html" aria-current="page">Brief</a><a class="action" href="Compare.dc.html">Compare</a><a class="action" href="Operate.dc.html">Operate</a></nav><span class="small na-quiet">Invented data</span></header>
+<main>
+<div class="sn-head"><p class="lead na-quiet">For the plant director, by 8 January 2027</p>
+<h1 class="hero" style="margin: 0">Can Monterrey keep shipping in January?</h1>
+<p class="lead" style="max-width: 640px">Probably, but not safely by road alone. Ship two weeks of stock early.</p></div>
+<section class="sn-risk" aria-label="Risk is threat times vulnerability times impact">
+<div><h2 class="action" style="margin: 0">Threat</h2><p class="figure">45%</p><p class="copy">chance that a blockade closes the Laredo highway between 18 and 25 January</p>
+<div class="na-range" style="margin-top: 8px"><div class="na-track" aria-hidden="true"><span class="span" style="left: 30%; right: 40%"></span><span class="point" style="left: 45%"></span></div><p class="small na-quiet">A judgment. Estimates ran from 30% to 60%.</p></div></div>
+<span class="sn-times" aria-hidden="true">&#215;</span>
+<div><h2 class="action" style="margin: 0">Vulnerability</h2><p class="figure">71%</p><p class="copy">of the plant&#8217;s output leaves by that one highway</p><span class="na-bearings"><span class="na-cells" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="tag">1 source</span></span></div>
+<span class="sn-times" aria-hidden="true">&#215;</span>
+<div><h2 class="action" style="margin: 0">Impact</h2><p class="figure">2,100</p><p class="copy">sensors delayed for each day the highway is closed</p><span class="na-bearings"><span class="na-cells" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="tag">1 source</span></span></div>
+</section>
+<div style="margin: 40px 0"><fieldset class="na-depth"><legend class="na-sr">Depth</legend><sc-for list="{{depths}}" as="d" hint-placeholder-count="3"><label class="action"><input type="radio" name="depth" checked="{{d.on}}" onChange="{{d.pick}}">{{d.name}}</label></sc-for></fieldset></div>
+<sc-if value="{{story}}" hint-placeholder-val="{{false}}"><p class="heading" style="max-width: 640px">Hauliers have called a blockade, and most of the plant&#8217;s output uses that road. Shipping early covers a short closure. We could not show how long a closure would last, or that rail could take over.</p></sc-if>
+<sc-if value="{{evidence}}" hint-placeholder-val="{{true}}"><div class="sn-desk"><div class="sn-stack">
+<div class="na-claim {{c0.cls}}"><button type="button" class="sn-pick lead text" aria-pressed="{{c0.on}}" onClick="{{c0.pick}}"><span>Hauliers have called a blockade of the Laredo highway from 18 January.</span></button><span class="na-bearings"><span class="na-cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="tag">3 sources</span></span></div>
+<div class="na-claim {{c1.cls}}"><button type="button" class="sn-pick lead text" aria-pressed="{{c1.on}}" onClick="{{c1.pick}}"><span>71% of the plant&#8217;s output leaves by that highway.</span></button><span class="na-bearings"><span class="na-cells" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="tag">1 source</span></span></div>
+<div class="na-claim {{c2.cls}}"><button type="button" class="sn-pick lead text" aria-pressed="{{c2.on}}" onClick="{{c2.pick}}"><span>The last blockade lasted nine days.</span></button><span class="na-state no tag"><i aria-hidden="true"></i>Not supported</span><p class="small na-quiet">The article it cites says four days.</p></div>
+<div class="na-claim {{c3.cls}}"><button type="button" class="sn-pick lead text" aria-pressed="{{c3.on}}" onClick="{{c3.pick}}"><span>Rail could carry the rest.</span></button><span class="na-bearings"><span class="na-cells" aria-hidden="true"><i></i><i></i><i></i></span><span class="tag">No source yet</span></span></div>
+<p class="small na-quiet">These are the 4 claims the decision rests on, of 24.</p>
+<div class="na-actions"><button type="button" class="na-btn action" disabled="{{sent}}" onClick="{{send}}">{{sendLabel}}</button><a class="na-btn open action" href="Operate.dc.html">Go to approvals</a></div></div>
+<aside class="sn-stack near" aria-live="polite"><h2 class="action" style="margin: 0">{{src.head}}</h2>
+<sc-if value="{{src.has}}" hint-placeholder-val="{{true}}"><figure class="na-passage"><blockquote class="copy">&#8220;{{src.a}}<mark class="na-pass">{{src.b}}</mark>{{src.c}}&#8221;</blockquote><figcaption class="small na-quiet">{{src.from}}</figcaption></figure></sc-if>
+<p class="small na-quiet">{{src.note}}</p></aside></div></sc-if>
+<sc-if value="{{raw}}" hint-placeholder-val="{{false}}"><div class="sn-stack near" style="max-width: 760px">
+<div class="na-call"><div class="top"><span class="data">news.search</span><span class="na-state done tag"><i aria-hidden="true"></i>Done</span></div><pre class="data na-quiet">query: "Laredo highway blockade January 2027"</pre><p class="small">3 articles in 1.2 s</p></div>
+<div class="na-call"><div class="top"><span class="data">varrow.shipments</span><span class="na-state done tag"><i aria-hidden="true"></i>Done</span></div><pre class="data na-quiet">plant: "Monterrey", months: 6</pre><p class="small">412 rows in 0.4 s</p></div>
+<div class="na-call"><div class="top"><span class="data">rail.capacity</span><span class="na-state stopped tag"><i aria-hidden="true"></i>Stopped</span></div><pre class="data na-quiet">route: "Monterrey to Laredo"</pre><p class="small">The server did not answer in 30 s. Nothing was saved. Try again.</p></div></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["day", "night"], "default": "day"}, "$preview": {"width": 1280, "height": 1440}}'>
+class Component extends DCLogic {
+state = { depth: 'Evidence', claim: 0, sent: false };
+sources = [
+ { head: 'Behind the first claim', has: true, a: 'The hauliers\u2019 union said its members will ', b: 'close the Laredo highway from 18 January', c: ' unless fuel duty is cut.', from: 'Regional newspaper, 28 December 2026', note: 'Two other outlets did their own reporting. Repeats of one story count once.' },
+ { head: 'Behind the second claim', has: true, a: 'Of 412 shipments, ', b: '293 left by the Laredo highway', c: '.', from: 'Varrow shipping records, July to December 2026', note: 'One source, and it is the company\u2019s own. Ask the freight forwarder for a second.' },
+ { head: 'Why the third claim fails', has: true, a: 'The road reopened on Friday, ', b: 'four days after it was closed', c: '.', from: 'Regional newspaper, 12 June 2025', note: 'The agent wrote nine days. A checker that reads the source would catch this.' },
+ { head: 'Nothing behind the fourth claim', has: false, a: '', b: '', c: '', from: '', note: 'The rail server did not answer, and the agent wrote the sentence anyway. Treat it as a guess.' }
+];
+claim(i) { return { cls: (i === 3 ? 'gap ' : '') + (this.state.claim === i ? 'picked' : ''), on: this.state.claim === i, pick: () => this.setState({ claim: i }) }; }
+renderVals() {
+const s = this.state, set = (v) => this.setState(v);
+return { theme: this.props.theme ?? 'day', c0: this.claim(0), c1: this.claim(1), c2: this.claim(2), c3: this.claim(3), src: this.sources[s.claim],
+depths: ['Story','Evidence','Raw'].map((name) => ({ name, on: s.depth === name, pick: () => set({ depth: name }) })),
+story: s.depth === 'Story', evidence: s.depth === 'Evidence', raw: s.depth === 'Raw',
+sent: s.sent, send: () => set({ sent: true }), sendLabel: s.sent ? 'Sent back to the agent' : 'Send one claim back' };
+}
+}
+</script>
+</body>
+</html>

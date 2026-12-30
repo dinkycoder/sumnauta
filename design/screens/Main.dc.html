@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Course</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/012ed92789bc35107ecbe40a508d208d">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Martian+Mono:wght@100..800&family=Oxanium:wght@200..800&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="na sn copy" data-theme="{{theme}}">
+<header class="sn-bar"><a class="sn-name" href="Main.dc.html">SumNauta</a><nav class="sn-nav" aria-label="Main"><a class="action" href="Main.dc.html" aria-current="page">Course</a><a class="action" href="Ask.dc.html">Ask</a><a class="action" href="Brief.dc.html">Brief</a><a class="action" href="Compare.dc.html">Compare</a><a class="action" href="Operate.dc.html">Operate</a></nav><span class="small na-quiet">Invented data</span></header>
+<main>
+<div class="sn-head"><p class="lead na-quiet">Lesson 3 of 12, using release 1</p>
+<h1 class="hero" style="margin: 0">What breaks when one agent works alone?</h1>
+<p class="lead" style="max-width: 640px">You give one agent a vague request and check what it hands back. Then you decide what it needs before you add anything to it.</p>
+<div class="na-actions" style="margin-top: 8px"><a class="na-btn action" href="Ask.dc.html">Start the exercise</a><a class="na-btn open action" href="Compare.dc.html">See the test results</a></div></div>
+<section aria-labelledby="sys" style="margin-top: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between; margin-bottom: 24px"><h2 class="heading" id="sys">The system you are building</h2>
+<fieldset class="na-depth"><legend class="na-sr">Release</legend><sc-for list="{{releases}}" as="r" hint-placeholder-count="3"><label class="action"><input type="radio" name="release" checked="{{r.on}}" onChange="{{r.pick}}">{{r.name}}</label></sc-for></fieldset></div>
+<div class="sn-system"><sc-for list="{{steps}}" as="step" hint-placeholder-count="5"><div><h3 class="action" style="margin: 0 0 4px">{{step.name}}</h3><sc-for list="{{step.parts}}" as="p" hint-placeholder-count="2"><div class="{{p.cls}}"><span class="small">{{p.name}}<span class="na-sr">{{p.note}}</span></span></div></sc-for></div></sc-for></div>
+<p class="copy" style="margin-top: 16px; max-width: 640px">{{caption}}</p>
+<p class="small na-quiet" style="margin-top: 4px">Filled parts are new in this release. Dashed parts are not built yet.</p>
+</section>
+<section class="sn-section" aria-labelledby="les"><h2 class="heading" id="les" style="margin-bottom: 24px">Lessons in release 1</h2>
+<table class="na-table sn-stackable"><thead class="small"><tr><th scope="col">Lesson</th><th scope="col">What you practice</th><th scope="col">Your progress</th></tr></thead><tbody>
+<tr><th scope="row" class="action">Turn a vague request into a question</th><td>Asking what the reader has to decide, by when, and who signs</td><td><span class="na-state done tag"><i aria-hidden="true"></i>Done</span></td></tr>
+<tr><th scope="row" class="action">Tell a threat from a risk</th><td>Rating threat, vulnerability and impact for one company</td><td><span class="na-state done tag"><i aria-hidden="true"></i>Done</span></td></tr>
+<tr><th scope="row" class="action">What breaks when one agent works alone?</th><td>Finding the claims a single agent gets wrong</td><td><span class="na-state running tag"><i aria-hidden="true"></i>In progress</span></td></tr>
+<tr><th scope="row" class="action">Write the test before the fix</th><td>Building the 20 questions every later release must beat</td><td><span class="na-state tag"><i aria-hidden="true"></i>Not started</span></td></tr>
+</tbody></table></section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["day", "night"], "default": "day"}, "$preview": {"width": 1280, "height": 1560}}'>
+class Component extends DCLogic {
+state = { release: 0 };
+
+renderVals() {
+const s = this.state, set = (v) => this.setState(v);
+return { theme: this.props.theme ?? 'day', releases: ['One agent','A team','Governed'].map((name, i) => ({ name, on: s.release === i, pick: () => set({ release: i }) })),
+caption: ['One agent does every job and checks its own work. It is quick to build, and it misses its own mistakes.',
+ 'A director splits the work, and a separate checker rules on every claim. A part stays only if it beats one agent on the same questions.',
+ 'People approve what matters, every step is logged, and you can stop all agents at once.'][s.release],
+steps: [['Ask', [['Your question',0],['Director',1]]], ['Research', [['One agent',0,0],['Geopolitical researcher',1],['Security researcher',1],['Supply researcher',1]]],
+ ['Write', [['Risk rating',0],['Writer',1]]], ['Check', [['Test questions',0],['Independent checker',1]]], ['Sign', [['You read it',0],['Approval gate',2],['Audit log',2],['Spending cap and stop switch',2]]]]
+ .map(([name, parts]) => ({ name, parts: parts.filter(p => !(p[2] === 0 && s.release > 0)).map(([n, from]) => ({ name: n,
+  cls: 'sn-part' + (from > s.release ? ' off' : from === s.release ? ' new' : ''), note: from > s.release ? ', not built yet' : from === s.release ? ', new in this release' : '' })) })) };
+}
+}
+</script>
+</body>
+</html>
