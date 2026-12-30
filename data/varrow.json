@@ -1,0 +1,42 @@
+{
+  "notice": "Varrow Instruments is invented. So are its sites, suppliers, trips, figures and every event marked invented. The cities are real; the events placed in them are not.",
+  "course_date": "2026-12-30",
+  "company": {"name": "Varrow Instruments", "makes": "Bedside patient monitors for hospitals", "why_it_matters": "A hospital that cannot get a monitor delays care, so a supply gap is more than a cost."},
+  "sites": [
+    {"id": "columbus", "place": "Columbus, Ohio, United States", "role": "Head office and engineering", "people": 180},
+    {"id": "monterrey", "place": "Monterrey, Nuevo León, Mexico", "role": "Sensor plant. Makes the sensors in every monitor", "people": 640, "backup": null},
+    {"id": "san-antonio", "place": "San Antonio, Texas, United States", "role": "Final assembly for the Americas", "people": 420, "sensor_stock_days": 5},
+    {"id": "wroclaw", "place": "Wrocław, Poland", "role": "Final assembly for Europe, the Middle East and Africa", "people": 260, "sensor_stock_days": 12},
+    {"id": "singapore", "place": "Singapore", "role": "Service and spare parts for Asia", "people": 90}
+  ],
+  "suppliers": [
+    {"id": "wafers", "supplies": "Sensor wafers", "place": "Hsinchu, Taiwan", "second_source": false, "stock_weeks": 10},
+    {"id": "boards", "supplies": "Circuit boards", "place": "Penang, Malaysia", "second_source": false, "stock_weeks": 6},
+    {"id": "displays", "supplies": "Display panels", "place": "Incheon, South Korea", "second_source": true, "stock_weeks": 5},
+    {"id": "batteries", "supplies": "Batteries", "place": "Shenzhen, China", "second_source": true, "stock_weeks": 7},
+    {"id": "cables", "supplies": "Cable assemblies", "place": "Ciudad Juárez, Mexico", "second_source": true, "stock_weeks": 3},
+    {"id": "film", "supplies": "Adhesive film", "place": "Ghent, Belgium", "second_source": true, "stock_weeks": 8},
+    {"id": "housings", "supplies": "Molded housings", "place": "San Antonio, Texas, United States", "second_source": true, "stock_weeks": 2},
+    {"id": "forwarder", "supplies": "Trucking from Monterrey to the border", "place": "Laredo, Texas, United States", "second_source": false, "stock_weeks": 0}
+  ],
+  "trips": [
+    {"id": "monterrey-line", "people": 14, "role": "Engineers", "from": "columbus", "to": "Monterrey, Mexico", "start": "2027-01-18", "end": "2027-01-22", "purpose": "Start up a new test line", "can_move_to_video": true},
+    {"id": "hsinchu-audit", "people": 2, "role": "Quality auditors", "from": "columbus", "to": "Hsinchu, Taiwan", "start": "2027-03-08", "end": "2027-03-12", "purpose": "Audit the only wafer supplier", "can_move_to_video": false},
+    {"id": "amman-install", "people": 2, "role": "Field technicians", "from": "wroclaw", "to": "Amman, Jordan", "start": "2027-02-07", "end": "2027-02-11", "purpose": "Install monitors in a hospital", "can_move_to_video": false},
+    {"id": "bogota-sales", "people": 3, "role": "Sales staff", "from": "san-antonio", "to": "Bogotá, Colombia", "start": "2027-02-15", "end": "2027-02-18", "purpose": "Meet a distributor", "can_move_to_video": true}
+  ],
+  "monterrey_shipments": {
+    "records_from": "2026-07-01",
+    "records_to": "2026-12-29",
+    "by_route": {"laredo_highway": 293, "monterrey_air_freight": 84, "reynosa_pharr_crossing": 35},
+    "sensors_by_laredo_highway": 382200,
+    "sensors_all_routes": 538000
+  },
+  "invented_events": [
+    {"id": "blockade-2027", "what": "Hauliers call a blockade of the Laredo highway unless fuel duty is cut", "start": "2027-01-18", "end": "2027-01-25", "chance": 0.45, "chance_low": 0.30, "chance_high": 0.60},
+    {"id": "blockade-2025", "what": "The last blockade of the same highway", "days_closed": 4, "wrong_figure_planted": 9}
+  ],
+  "second_sensor_supplier_months": 9,
+  "decision_due": "2027-01-08",
+  "figures_the_interface_shows": {"shipments": 412, "by_laredo_highway": 293, "share_by_laredo_highway_percent": 71, "sensors_delayed_per_day": 2100, "early_stock_days": 14}
+}
