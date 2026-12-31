@@ -14,7 +14,7 @@ A draft design, waiting for review. The [clickable version](https://claude.ai/ar
 
 **The racing yacht** is NautaSum's. `boat.py` is copied unchanged from NautaSum's `tools/`, so change the drawing there first. `yacht.py` draws it in two sizes:
 
-- **Beside the name, on every screen.** The sails are solid with a coarser grid, because 76 squares would blur at that size. It is drawn in `ink`, since NautaSum keeps `sea` for evidence.
+- **Beside the name, on every screen.** The sails are solid with a coarser grid, because 76 squares would blur at that size. One square is red and three are blank, as in the full drawing, and the rest is `ink`, since NautaSum keeps `sea` for evidence. **This bends one NautaSum rule:** red should always be struck through and sit beside the words "not supported". Here it is only part of the picture.
 - **On the Course page, in full.** The squares are part of the picture and never show a real result. It is hidden on phones.
 
 `build.py` writes the screens. The `.dc.html` files open in the design canvas and are not web pages on their own. Every company, figure and quotation in them is invented.
