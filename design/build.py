@@ -1,5 +1,6 @@
 """Writes the six SumNauta screens and canvas.json into project/. CSS_URL is where sumnauta.css is served."""
 import json, sys, pathlib
+import yacht
 CSS = sys.argv[1]
 OUT = pathlib.Path("project"); OUT.mkdir(exist_ok=True)
 FONTS = "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Martian+Mono:wght@100..800&family=Oxanium:wght@200..800&display=swap"
@@ -26,7 +27,7 @@ body{{margin:0}}
 </style>
 </helmet>
 <div class="na sn copy" data-theme="{{{{theme}}}}">
-<header class="sn-bar"><a class="sn-name" href="Main.dc.html">SumNauta</a><nav class="sn-nav" aria-label="Main">{nav}</nav><span class="small na-quiet">Invented data</span></header>
+<header class="sn-bar"><a class="sn-name" href="Main.dc.html">{yacht.small()}SumNauta</a><nav class="sn-nav" aria-label="Main">{nav}</nav><span class="small na-quiet">Invented data</span></header>
 {body.strip()}
 </div>
 </x-dc>
@@ -50,12 +51,12 @@ def bearings(n, word): return f'<span class="na-bearings">{cells(n)}<span class=
 B = {}
 
 # ---------------------------------------------------------------- Course
-B["Main"] = page("Main", "Course", 1280, 1560, """
+B["Main"] = page("Main", "Course", 1280, 1650, """
 <main>
-<div class="sn-head"><p class="lead na-quiet">Lesson 3 of 12, using release 1</p>
+<div class="sn-front"><div class="sn-head"><p class="lead na-quiet">Lesson 3 of 12, using release 1</p>
 <h1 class="hero" style="margin: 0">What breaks when one agent works alone?</h1>
 <p class="lead" style="max-width: 640px">You give one agent a vague request and check what it hands back. Then you decide what it needs before you add anything to it.</p>
-<div class="na-actions" style="margin-top: 8px"><a class="na-btn action" href="Ask.dc.html">Start the exercise</a><a class="na-btn open action" href="Compare.dc.html">See the test results</a></div></div>
+<div class="na-actions" style="margin-top: 8px"><a class="na-btn action" href="Ask.dc.html">Start the exercise</a><a class="na-btn open action" href="Compare.dc.html">See the test results</a></div></div>""" + yacht.full() + """</div>
 <section aria-labelledby="sys" style="margin-top: 32px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between; margin-bottom: 24px"><h2 class="heading" id="sys">The system you are building</h2>
 <fieldset class="na-depth"><legend class="na-sr">Release</legend><sc-for list="{{releases}}" as="r" hint-placeholder-count="3"><label class="action"><input type="radio" name="release" checked="{{r.on}}" onChange="{{r.pick}}">{{r.name}}</label></sc-for></fieldset></div>
@@ -82,7 +83,7 @@ steps: [['Ask', [['Your question',0],['Director',1]]], ['Research', [['One agent
 """, "{ release: 0 }")
 
 # ---------------------------------------------------------------- Ask
-B["Ask"] = page("Ask", "Ask", 1280, 880, """
+B["Ask"] = page("Ask", "Ask", 1280, 890, """
 <main>
 <div class="sn-head"><p class="lead na-quiet">You asked: &#8220;Tell me about Mexico.&#8221;</p>
 <h1 class="hero" style="margin: 0">What are you deciding?</h1></div>
@@ -118,7 +119,7 @@ def claim(i, text, mark, note=""):
     n = f'<p class="small na-quiet">{note}</p>' if note else ""
     return f'<div class="na-claim {{{{c{i}.cls}}}}"><button type="button" class="sn-pick lead text" aria-pressed="{{{{c{i}.on}}}}" onClick="{{{{c{i}.pick}}}}"><span>{text}</span></button>{mark}{n}</div>'
 NO = '<span class="na-state no tag"><i aria-hidden="true"></i>Not supported</span>'
-B["Brief"] = page("Brief", "Brief", 1280, 1440, f"""
+B["Brief"] = page("Brief", "Brief", 1280, 1450, f"""
 <main>
 <div class="sn-head"><p class="lead na-quiet">For the plant director, by 8 January 2027</p>
 <h1 class="hero" style="margin: 0">Can Monterrey keep shipping in January?</h1>
@@ -169,7 +170,7 @@ def counts(a, b, c): return f'<ul class="sn-stack" style="gap: 8px"><li class="n
 one, team = "11x1101x1111011x1101x011", "111111011111x11111110110"
 assert len(one) == len(team) == 24
 c1 = (one.count("1"), one.count("x"), one.count("0")); c2 = (team.count("1"), team.count("x"), team.count("0")); print(c1, c2)
-B["Compare"] = page("Compare", "Compare", 1280, 1420, f"""
+B["Compare"] = page("Compare", "Compare", 1280, 1430, f"""
 <main>
 <div class="sn-head"><p class="lead na-quiet">The Monterrey brief, written twice</p>
 <h1 class="hero" style="margin: 0">Did the team beat one agent?</h1>
@@ -192,7 +193,7 @@ choose(i, v) { const keep = this.state.keep.slice(); keep[i] = v; this.setState(
 """)
 
 # ---------------------------------------------------------------- Operate
-B["Operate"] = page("Operate", "Operate", 1280, 1420, """
+B["Operate"] = page("Operate", "Operate", 1280, 1430, """
 <main>
 <div class="sn-head"><p class="lead na-quiet">Release 3, Wednesday 30 December 2026</p>
 <h1 class="hero" style="margin: 0">{{headline}}</h1></div>
@@ -252,9 +253,9 @@ answers = [
 body{{margin:0}}
 </style>
 </helmet>
-<div style="width: 390px; min-height: 2340px; background: #02141a"><dc-import name="Brief" theme="night" hint-size="390px,2340px"></dc-import></div>
+<div style="width: 390px; min-height: 2350px; background: #02141a"><dc-import name="Brief" theme="night" hint-size="390px,2350px"></dc-import></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":390,"height":2340}}}}'>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":390,"height":2350}}}}'>
 class Component extends DCLogic {{
 renderVals() {{ return {{}}; }}
 }}
@@ -262,7 +263,7 @@ renderVals() {{ return {{}}; }}
 </body>
 </html>
 """)
-B["Phone"] = dict(w=390, h=2340, title="Brief on a phone, at night")
+B["Phone"] = dict(w=390, h=2350, title="Brief on a phone, at night")
 
 boards, x, y = {}, 0, 0
 pos = {"Main": (0, 0), "Ask": (1360, 0), "Brief": (2720, 0), "Compare": (0, 1760), "Operate": (1360, 1760), "Phone": (4080, 0)}
